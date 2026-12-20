@@ -5,6 +5,7 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+
 import com.google.gson.Gson;
 import org.springframework.beans.factory.annotation.Value;
 
@@ -14,30 +15,74 @@ public class LrcLib {
     @Value("${LRCLIB_SECRET}")
     private String secret;
 
-    //TODO: göra en overloading på getSong
-    //TODO: artist, låt, artist+låt?, album?
-    public String getSong(String input) throws IOException, InterruptedException {
+    //TODO: artist, album (behövs det - isf hur gör vi med overloadning här?)
+    //TODO: metod som tar input ex. "Pocketful of sunshine" --> "pocketful+of+sunshine"?
 
-       // input = "pocketful+of+sunshine";
-//        String query = "?breed=husky";
+    // Hämtar låten vi skickar in (en overload-metod)
+    public String getSong(String inputSong) {
 
-        URI uri = URI.create("https://lrclib.net/api/search?q="+input);
-        HttpRequest request = HttpRequest.newBuilder()
-                .uri(uri)
-                .header("Accept", "application/json")
-                .GET()
-                .build();
+        String output = "";
 
-        HttpResponse response = HttpClient.newHttpClient().send(
-                request, HttpResponse.BodyHandlers.ofString()
-        );
+        try {
 
-        System.out.println(response.body());
+            URI uri = URI.create("https://lrclib.net/api/search?q="+inputSong);
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(uri)
+                    .header("Accept", "application/json")
+                    .GET()
+                    .build();
 
-//        String data = response.body();
-        LrcLib[] text = new Gson().fromJson(response.body().toString(), LrcLib[].class);
+            HttpResponse response = HttpClient.newHttpClient().send(
+                    request, HttpResponse.BodyHandlers.ofString()
+            );
 
-        return "TEST";
+            output = lyricPurifier(response);
+
+        } catch (IOException | InterruptedException e) {
+            e.printStackTrace();
+        }
+
+        return output;
+    }
+
+    // Hämtar låten från artisten som vi skickar med som parametrar (en overload-metod)
+    public String getSong(String inputSong, String inputArtist) {
+        String output = "";
+
+        try {
+
+            URI uri = URI.create("https://lrclib.net/api/search?track_name="+inputSong+"&artist_name="+inputArtist);
+
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(uri)
+                    .header("Accept", "application/json")
+                    .GET()
+                    .build();
+
+            HttpResponse response = HttpClient.newHttpClient().send(
+                    request, HttpResponse.BodyHandlers.ofString()
+            );
+
+            output = lyricPurifier(response);
+
+        } catch (IOException | InterruptedException e) {
+            e.printStackTrace();
+        }
+
+        return output;
+    }
+
+    // Tar endast plainLyric från JSON och tar bort allt utom texten (dvs \n, mm)
+    private String lyricPurifier(HttpResponse input) {
+
+        Line[] song = new Gson().fromJson(input.body().toString(), Line[].class);
+        StringBuilder stringBuilder = new StringBuilder();
+
+        for (Line line : song) {
+            stringBuilder.append(line.getPlainLyrics());
+        }
+
+        return stringBuilder.toString();
     }
 
 }
