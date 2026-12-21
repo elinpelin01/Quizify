@@ -21,11 +21,11 @@ public class LrcLib {
     // Hämtar låten vi skickar in (en overload-metod)
     public String getSong(String inputSong) {
 
-        String output = "";
+        String output = changeStringToSendIt(inputSong);
 
         try {
 
-            URI uri = URI.create("https://lrclib.net/api/search?q="+inputSong);
+            URI uri = URI.create("https://lrclib.net/api/search?q="+output);
             HttpRequest request = HttpRequest.newBuilder()
                     .uri(uri)
                     .header("Accept", "application/json")
@@ -83,6 +83,15 @@ public class LrcLib {
         }
 
         return stringBuilder.toString();
+    }
+
+
+    //tar bort blankspace och lägger till + så vi kan göra sökning.
+    private String changeStringToSendIt(String inputString) {
+
+        String newString = inputString.replace("\s", "+");
+
+        return newString;
     }
 
 }
