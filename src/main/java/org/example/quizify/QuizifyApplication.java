@@ -4,22 +4,24 @@ import Model.LrcLib;
 import Model.Spotify;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.ConfigurableApplicationContext;
 
 import java.io.IOException;
 
-@SpringBootApplication
+@SpringBootApplication(scanBasePackages = {"org.example.quizify", "Model"})
 public class QuizifyApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(QuizifyApplication.class, args);
 
         LrcLib lrc = new LrcLib();
-        //String output = lrc.getSong("bailando");
-        String output = lrc.getSong("uncover", "zara larsson");
-        System.out.println(output);
+        String output = lrc.getSong("true friends");
+        //String output = lrc.getSong("hold+my+hand+(han)", "stray+kids");
+        //System.out.println(output);
 
-        Spotify spotify = new Spotify();
-        spotify.playSong("dynamite", "bts");
+        ConfigurableApplicationContext ctx = SpringApplication.run(QuizifyApplication.class, args);
+
+        Spotify spotify = ctx.getBean(Spotify.class);
+        spotify.playSong("Dynamite", "BTS");
 
 
     }
