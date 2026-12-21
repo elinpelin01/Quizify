@@ -47,11 +47,13 @@ public class LrcLib {
 
     // Hämtar låten från artisten som vi skickar med som parametrar (en overload-metod)
     public String getSong(String inputSong, String inputArtist) {
+        String outputSong = changeStringToSendIt(inputSong);
+        String outputArtist = changeStringToSendIt(inputArtist);
         String output = "";
 
         try {
 
-            URI uri = URI.create("https://lrclib.net/api/search?track_name="+inputSong+"&artist_name="+inputArtist);
+            URI uri = URI.create("https://lrclib.net/api/search?track_name="+outputSong+"&artist_name="+outputArtist);
 
             HttpRequest request = HttpRequest.newBuilder()
                     .uri(uri)

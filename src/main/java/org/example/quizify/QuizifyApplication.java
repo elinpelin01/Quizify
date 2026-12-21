@@ -14,8 +14,8 @@ public class QuizifyApplication {
         SpringApplication.run(QuizifyApplication.class, args);
 
         LrcLib lrc = new LrcLib();
-        String output = lrc.getSong("true friends");
-        //String output = lrc.getSong("hold+my+hand+(han)", "stray+kids");
+        //String output = lrc.getSong("bailando");
+        String output = lrc.getSong("uncover", "zara larsson");
         System.out.println(output);
 
         Spotify spotify = new Spotify();
