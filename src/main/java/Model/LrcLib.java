@@ -8,8 +8,9 @@ import java.net.http.HttpResponse;
 
 import com.google.gson.Gson;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
 
-
+@Component
 public class LrcLib {
 
     @Value("${LRCLIB_SECRET}")
