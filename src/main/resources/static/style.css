@@ -1,5 +1,39 @@
 body {
     background-color: #1D43B5;
+    font-family: "Inter", sans-serif;
 }
 
-.start-grid { max-width: 900px; }
+.start-grid {
+    max-width: 900px;
+    }
+
+.quiz-navbar {
+    background: linear-gradient(180deg, #0F2461, #1D43B5);
+    border-bottom: 3px solid #0F2461;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.quiz-logo {
+    color: #FFFFFF;
+    font-family: "Fraunces", serif;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.quiz-picture {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+.quiz-title {
+    font-size: 1.5rem;
+}
+
+.quiz-card:hover {
+    outline: 3px solid white;
+}
+
+.card-img-overlay {
+    background-color: rgb(0, 0, 0, 0.3);
+}
