@@ -1,6 +1,7 @@
 package org.example.quizify;
 
 import Model.LrcLib;
+import Model.Question;
 import Model.Spotify;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -28,6 +29,10 @@ public class QuizifyApplication {
          */
         Spotify spotify = ctx.getBean(Spotify.class);
         //spotify.playSong("RATATATA", "Electric callboy");
+
+
+
+        Question question = new Question(123232, "Never gonna give you up", "Rick Astley", lrc);
 
 
     }

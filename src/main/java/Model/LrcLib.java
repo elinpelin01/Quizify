@@ -5,6 +5,7 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.LinkedList;
 
 import com.google.gson.Gson;
 import org.springframework.beans.factory.annotation.Value;
@@ -15,6 +16,8 @@ public class LrcLib {
 
     @Value("${LRCLIB_SECRET}")
     private String secret;
+
+    private Line[] song;
 
     //TODO: artist, album (behövs det - isf hur gör vi med overloadning här?)
     //TODO: metod som tar input ex. "Pocketful of sunshine" --> "pocketful+of+sunshine"?
@@ -78,7 +81,7 @@ public class LrcLib {
     // Tar endast plainLyric från JSON och tar bort allt utom texten (dvs \n, mm)
     private String lyricPurifier(HttpResponse input) {
 
-        Line[] song = new Gson().fromJson(input.body().toString(), Line[].class);
+        song = new Gson().fromJson(input.body().toString(), Line[].class);
         StringBuilder stringBuilder = new StringBuilder();
 
         for (Line line : song) {
@@ -95,6 +98,18 @@ public class LrcLib {
         String newString = inputString.replace("\s", "+");
 
         return newString;
+    }
+
+    public LinkedList getSyncedLyric(){
+
+        LinkedList linkedSong = new LinkedList();
+        for (Line line: song) {
+            linkedSong.add(line.getSyncedLyrics());
+
+        }
+
+        return linkedSong;
+
     }
 
 }

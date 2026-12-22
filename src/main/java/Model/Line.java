@@ -11,6 +11,8 @@ public class Line {
     private String albumName;
     @JsonProperty("plainLyrics")
     private String plainLyrics;
+
+    @JsonProperty("syncedLyrics")
     private String syncedLyrics;
 
     public String getPlainLyrics() {
@@ -27,6 +29,10 @@ public class Line {
 
     public String getAlbumName() {
         return albumName;
+    }
+
+    public String getSyncedLyrics(){
+        return syncedLyrics;
     }
 
 }
