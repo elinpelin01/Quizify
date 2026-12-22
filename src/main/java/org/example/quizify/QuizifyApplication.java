@@ -20,8 +20,14 @@ public class QuizifyApplication {
 
         ConfigurableApplicationContext ctx = SpringApplication.run(QuizifyApplication.class, args);
 
+
+        /**
+         * NEDAN KOD SKALL EJ TAS BORT; är bortkommenterad så Elin inte börjar spela Never gonna give you up på julmiddagen
+         * För att testa, ta bort kommentaren och kör rad 30.
+         * Glöm ej att kommentera rad 30 innan push!
+         */
         Spotify spotify = ctx.getBean(Spotify.class);
-        spotify.playSong("Dynamite", "BTS");
+        //spotify.playSong("RATATATA", "Electric callboy");
 
 
     }

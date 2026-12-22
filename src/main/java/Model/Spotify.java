@@ -70,8 +70,13 @@ public class Spotify {
                     .getAsJsonObject("tracks")
                     .getAsJsonArray("items");
 
-
+            if (items.isEmpty()){
+                //RICKROLL
+                playSong("Never gonna give you up", "Rick Astley");
+                return;
+            }
             String trackUri = items.get(0).getAsJsonObject().get("uri").getAsString();
+
 
             HttpRequest playRequest = HttpRequest.newBuilder()
                     .uri(URI.create("https://api.spotify.com/v1/me/player/play"))
@@ -85,11 +90,16 @@ public class Spotify {
                     HttpResponse.BodyHandlers.ofString()
             );
 
+            if (playResponse.statusCode() == 400){
+                throw new RuntimeException("nbr 400 så länge");
+            }
+
             if (playResponse.statusCode() == 401 && retry) {
                 accessToken = renewToken();
                 playSong(song, artist, false);
                 return;
             }
+
             if (playResponse.statusCode() == 404) {
                 throw new RuntimeException("Ingen aktiv Spotify enhet!");
             }
