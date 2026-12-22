@@ -29,6 +29,7 @@ public class Question {
 
 
         timestampInt = random.nextInt(5, duration);
+        System.out.println(duration);
         System.out.println("timestamp: " + timestampInt);
 
        // System.out.println(lrc.getSyncedLyric());
@@ -63,7 +64,15 @@ public class Question {
         }
 
         for (String line:lyric) {
-            if (line.substring(0,9) == timestampString){
+
+            String min = line.substring(1,2);
+            String sec = line.substring(4,5);
+            int timestampIntTemp = Integer.parseInt(min+sec);
+
+//            System.out.println("timestampT: " + timestampIntTemp);
+//            System.out.println("timestamp: " + timestampInt);
+
+            if (timestampIntTemp >= timestampInt){
                 rightLyric = line;
 
             }
