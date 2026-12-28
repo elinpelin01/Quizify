@@ -2,6 +2,9 @@ package Model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.sql.SQLOutput;
+import java.util.LinkedList;
+
 public class Line {
 
     // Vet ej om allt behöver finnas kvar, men lämnar det så länge
@@ -32,7 +35,14 @@ public class Line {
     }
 
     public String getSyncedLyrics(){
-        return syncedLyrics;
+
+        LinkedList<String> syncedLyricsMin = new LinkedList<>();
+
+        for (String s : syncedLyrics.split("\n")) {
+            syncedLyricsMin.add(s);
+        }
+
+        return syncedLyricsMin.toString();
     }
 
 }

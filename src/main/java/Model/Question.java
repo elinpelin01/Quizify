@@ -1,9 +1,8 @@
 package Model;
-import java.sql.Timestamp;
+
 import java.util.LinkedList;
 import java.util.Random;
 
-import static java.lang.Math.random;
 
 public class Question {
     int timestampInt;
@@ -27,10 +26,13 @@ public class Question {
 
         lyric = lrc.getSong(song, artist);
 
+        if (duration >= 150){ // 150 = 2,5 min
+            timestampInt = random.nextInt(5, 150);
+        } else {
+            timestampInt = random.nextInt(5, duration);
+        }
 
-        timestampInt = random.nextInt(5, duration);
-        System.out.println(duration);
-        System.out.println("timestamp: " + timestampInt);
+        System.out.println("Timestamp: " + timestampInt);
 
        // System.out.println(lrc.getSyncedLyric());
 
@@ -48,40 +50,49 @@ public class Question {
 
         return timestampString;
 
-
     }
 
     private String getALine(int timestamp){
+
         LinkedList<String> lyric = lrc.getSyncedLyric();
-        boolean found = false;
 
+        String timestampMin = String.valueOf(timestamp / 60);
+        long tempTimestamp = (Integer.parseInt(timestampMin) * 60);
+        tempTimestamp = timestamp - tempTimestamp;
+        String timestampSec = String.valueOf(tempTimestamp);
 
-        while (!found){
-            lyric.subList(0,9);
+        System.out.println("Total timestamp: " + timestamp + "\nMin: " + timestampMin + "\nSec: "+timestampSec);
 
-            System.out.println(lyric.subList(0,9));
-            found = true;
+        if (Integer.parseInt(timestampMin) < 10) {
+            timestampMin = "0"+timestampMin;
+        }
+        else if (Integer.parseInt(timestampMin) == 0) {
+            timestampMin = "00";
+        }
+        if (Integer.parseInt(timestampSec) < 10) {
+            timestampSec = "0"+timestampSec;
+        }
+        else if (Integer.parseInt(timestampSec) == 0) {
+            timestampSec = "00";
         }
 
-        for (String line:lyric) {
+        timestampString = timestampMin+":"+timestampSec;
 
-            String min = line.substring(1,2);
-            String sec = line.substring(4,5);
-            int timestampIntTemp = Integer.parseInt(min+sec);
+        boolean lrcFound = false;
+        int index = 0;
 
-//            System.out.println("timestampT: " + timestampIntTemp);
-//            System.out.println("timestamp: " + timestampInt);
+        while ((index < lyric.size()) && !lrcFound) {
 
-            if (timestampIntTemp >= timestampInt){
-                rightLyric = line;
-
+            if (timestampString.equals(lyric.get(index).substring(0, 5))){
+                System.out.println("FOUND "+lyric.get(index)+" AT "+timestampString);
+                lrcFound = true;
             }
+            index++;
+            timestampInt = Integer.parseInt(timestampSec)+1;
+            timestampString = timestampMin+":"+timestampInt;
         }
 
-        return "hej";
-        ////////////////////////////////////////////////////////////////////////////7
-
-        
+        return lyric.get(--index);
     }
 
 

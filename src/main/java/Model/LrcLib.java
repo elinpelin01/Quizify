@@ -5,6 +5,7 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.Arrays;
 import java.util.LinkedList;
 
 import com.google.gson.Gson;
@@ -100,13 +101,14 @@ public class LrcLib {
         return newString;
     }
 
-    public LinkedList getSyncedLyric(){
+    public LinkedList<String> getSyncedLyric(){
 
-        LinkedList linkedSong = new LinkedList();
-        for (Line line: song) {
-            linkedSong.add(line.getSyncedLyrics());
+        LinkedList<String> linkedSong = new LinkedList<String>();
 
-        }
+        String lyric = song[0].getSyncedLyrics();
+
+        String splitOn = ", \\[";
+        linkedSong.addAll(Arrays.asList(lyric.split(splitOn)));
 
         return linkedSong;
 
