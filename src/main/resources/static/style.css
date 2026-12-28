@@ -3,10 +3,6 @@ body {
     font-family: "Inter", sans-serif;
 }
 
-.start-grid {
-    max-width: 900px;
-    }
-
 .quiz-navbar {
     background: linear-gradient(180deg, #0F2461, #1D43B5);
     border-bottom: 3px solid #0F2461;
@@ -20,11 +16,20 @@ body {
     letter-spacing: 2px;
 }
 
+.start-grid {
+    max-width: 900px;
+}
+
+.start-heading {
+    color: #FFFFFF;
+    font-family: "Fraunces", serif;
+}
+
 .quiz-picture {
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
-  }
+}
 
 .quiz-title {
     font-size: 1.5rem;
