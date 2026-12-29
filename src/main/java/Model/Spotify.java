@@ -109,6 +109,13 @@ public class Spotify {
         }
     }
 
+    public String getAccessToken(){
+        if (accessToken.isEmpty()) {
+            accessToken = renewToken();
+        }
+        return accessToken;
+    }
+
     // Förhoppningsvis en metod som kan förnya Spotify-token automatiskt - används om token har gått ut när calls till Spotify görs
     private String renewToken() {
 
