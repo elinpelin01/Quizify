@@ -28,12 +28,12 @@ public class QuizifyApplication {
          * Glöm ej att kommentera rad 30 innan push!
          */
         Spotify spotify = ctx.getBean(Spotify.class);
-//        spotify.playSong("RATATATA", "Electric callboy");
+        //spotify.playSong("Dynamite", "Bt");
 
 
 
         Question question = new Question(123232, "Never gonna give you up", "Rick Astley", lrc);
-
+        question.makeNextLineQuestion();
 
     }
 
